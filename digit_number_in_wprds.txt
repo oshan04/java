@@ -1,0 +1,49 @@
+7. Write a JSP program to display digits of a number in words.
+digit.html
+<html>
+<head>
+    <title>Digits to Words</title>
+</head>
+<body>
+
+<h2>Enter a Number</h2>
+<form action="result.jsp" method="post">
+    Number: <input type="text" name="num" required>
+    <input type="submit" value="Convert">
+</form>
+
+</body>
+</html>
+
+
+result.jsp
+<html>
+<head>
+    <title>Result</title>
+</head>
+<body>
+
+<%
+    String num = request.getParameter("num");
+
+    String[] words = {"Zero", "One", "Two", "Three", "Four",
+                      "Five", "Six", "Seven", "Eight", "Nine"};
+%>
+
+<h2>Digits in Words:</h2>
+
+<%
+    for (int i = 0; i < num.length(); i++) {
+        char ch = num.charAt(i);
+
+        if (Character.isDigit(ch)) {
+            int digit = ch - '0';
+%>
+            <%= words[digit] %> 
+<%
+        }
+    }
+%>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+CREATE DATABASE company;
+USE company;
+
+CREATE TABLE employee (
+    eno INT PRIMARY KEY,
+    ename VARCHAR(50),
+    designation VARCHAR(50),
+    salary DOUBLE
+);
+
+
+
+
+file name-EmpSwingDB.java
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.sql.*;
+
+public class EmpSwingDB extends JFrame implements ActionListener {
+
+    JTextField t1, t2, t3, t4;
+    JButton b;
+
+    EmpSwingDB() {
+
+        setLayout(new FlowLayout());
+
+        add(new JLabel("Emp No:"));
+        t1 = new JTextField(10);
+        add(t1);
+
+        add(new JLabel("Name:"));
+        t2 = new JTextField(10);
+        add(t2);
+
+        add(new JLabel("Designation:"));
+        t3 = new JTextField(10);
+        add(t3);
+
+        add(new JLabel("Salary:"));
+        t4 = new JTextField(10);
+        add(t4);
+
+        b = new JButton("Insert");
+        add(b);
+
+        b.addActionListener(this);
+
+        setSize(300, 300);
+        setVisible(true);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        try {
+            int eno = Integer.parseInt(t1.getText());
+            String name = t2.getText();
+            String desig = t3.getText();
+            double salary = Double.parseDouble(t4.getText());
+
+            Class.forName("org.postgresql.Driver");
+
+            Connection con = DriverManager.getConnection(
+                "jdbc:postgresql://localhost:5432/company", "postgres", "12345"
+            );
+
+            PreparedStatement ps = con.prepareStatement(
+                "insert into employee values(?,?,?,?)"
+            );
+
+            ps.setInt(1, eno);
+            ps.setString(2, name);
+            ps.setString(3, desig);
+            ps.setDouble(4, salary);
+
+            ps.executeUpdate();
+
+            JOptionPane.showMessageDialog(this, "Inserted");
+
+            con.close();
+
+        } catch(Exception ex) {
+            System.out.println(ex);
+        }
+    }
+
+    public static void main(String[] args) {
+        new EmpSwingDB();
+    }
+}

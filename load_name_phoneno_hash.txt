@@ -1,0 +1,51 @@
+3. Write a program to load names and phone numbers from text file using hash
+table.
+create contact.txt
+Priya 9876543210
+Rahul 9123456780
+Anjali 9988776655
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.Hashtable;
+import java.util.Enumeration;
+
+public class FileToHashtable {
+
+    public static void main(String[] args) {
+
+        // Create Hashtable
+        Hashtable<String, String> contacts = new Hashtable<>();
+
+        try {
+            // Read file
+            BufferedReader br = new BufferedReader(new FileReader("contacts.txt"));
+            String line;
+
+            // Read each line
+            while ((line = br.readLine()) != null) {
+                String[] data = line.split(" "); // split name and number
+
+                String name = data[0];
+                String phone = data[1];
+
+                contacts.put(name, phone);
+            }
+
+            br.close();
+
+        } catch (IOException e) {
+            System.out.println("Error reading file: " + e);
+        }
+
+        // Display Hashtable using Enumeration
+        System.out.println("Contact List (Name -> Phone):");
+        Enumeration<String> names = contacts.keys();
+
+        while (names.hasMoreElements()) {
+            String name = names.nextElement();
+            System.out.println(name + " -> " + contacts.get(name));
+        }
+    }
+}

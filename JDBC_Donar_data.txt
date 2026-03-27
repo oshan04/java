@@ -1,0 +1,57 @@
+CREATE DATABASE assignment3;
+
+\c assignment3;
+
+CREATE TABLE donar (
+    did INT PRIMARY KEY,
+    dname VARCHAR(50),
+    blood_group VARCHAR(10),
+    city VARCHAR(50)
+);
+
+INSERT INTO donar VALUES
+(1,'Amit','A+','Pune'),
+(2,'Neha','B+','Mumbai');
+
+
+
+
+filename-DonarMetadata.java
+
+
+
+import java.sql.*;
+
+public class DonarMetadata {
+    public static void main(String[] args) {
+        try {
+
+            Class.forName("org.postgresql.Driver");
+
+            Connection con = DriverManager.getConnection(
+                "jdbc:postgresql://localhost:5432/assignment3","postgres","12345"
+            );
+
+            Statement stmt = con.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM donar");
+
+            ResultSetMetaData rsmd = rs.getMetaData();
+
+            int columnCount = rsmd.getColumnCount();
+            System.out.println("Number of Columns: " + columnCount);
+
+            for (int i = 1; i <= columnCount; i++) {
+                System.out.println(
+                    "Column Name: " + rsmd.getColumnName(i) +
+                    " | Type: " + rsmd.getColumnTypeName(i) +
+                    " | Size: " + rsmd.getColumnDisplaySize(i)
+                );
+            }
+
+            con.close();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}

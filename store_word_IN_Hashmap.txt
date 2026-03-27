@@ -1,0 +1,40 @@
+8. Write a Java program to store words in HashMap and count frequency.
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+
+public class WordFrequency {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a sentence: ");
+        String input = sc.nextLine();
+
+        // Convert sentence into words
+        String[] words = input.split(" ");
+
+        // Create HashMap
+        HashMap<String, Integer> wordCount = new HashMap<>();
+
+        // Count frequency
+        for (String word : words) {
+            word = word.toLowerCase(); // optional: ignore case
+
+            if (wordCount.containsKey(word)) {
+                wordCount.put(word, wordCount.get(word) + 1);
+            } else {
+                wordCount.put(word, 1);
+            }
+        }
+
+        // Display word frequencies
+        System.out.println("\nWord Frequencies:");
+        for (Map.Entry<String, Integer> entry : wordCount.entrySet()) {
+            System.out.println(entry.getKey() + " -> " + entry.getValue());
+        }
+
+        sc.close();
+    }
+}

@@ -1,0 +1,28 @@
+1. Write a Java program to generate 10 random numbers using thread.
+import java.util.Random;
+
+// Thread class
+class RandomThread extends Thread {
+
+    public void run() {
+        Random rand = new Random();
+
+        for (int i = 1; i <= 10; i++) {
+            int num = rand.nextInt(100); // 0–99
+            System.out.println("Random Number " + i + ": " + num);
+
+            try {
+                Thread.sleep(500); // delay for visibility
+            } catch (InterruptedException e) {}
+        }
+    }
+}
+
+// Main class
+public class RandomNumbersDemo {
+    public static void main(String[] args) {
+
+        RandomThread t = new RandomThread();
+        t.start();
+    }
+}

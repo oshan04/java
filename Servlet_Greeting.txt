@@ -1,0 +1,56 @@
+filename-web.xml
+
+<web-app>
+
+    <servlet>
+        <servlet-name>GreetingServlet</servlet-name>
+        <servlet-class>GreetingServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>GreetingServlet</servlet-name>
+        <url-pattern>/greet</url-pattern>
+    </servlet-mapping>
+
+</web-app>
+
+
+
+filename-GreetingServlet.java
+
+
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class GreetingServlet extends HttpServlet {
+
+    public void doGet(HttpServletRequest request, HttpServletResponse response)
+        throws ServletException, IOException {
+
+        response.setContentType("text/html");
+
+        PrintWriter out = response.getWriter();
+
+        String name = request.getParameter("name");
+
+        out.println("<html><body>");
+
+        if(name != null && !name.isEmpty())
+            out.println("<h2>Hello, " + name + "! Welcome to Servlet.</h2>");
+        else
+            out.println("<h2>Hello! Welcome to Servlet.</h2>");
+
+        out.println("</body></html>");
+    }
+}
+
+
+
+
+YourProject/
+ ├── GreetingServlet.java
+ ├── WEB-INF/
+ │    ├── web.xml
+ │    └── classes/
+ │         └── GreetingServlet.class

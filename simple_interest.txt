@@ -1,0 +1,40 @@
+6. Write a JSP program to calculate Simple Interest.
+interest.html
+<html>
+<head>
+    <title>Simple Interest</title>
+</head>
+<body>
+
+<h2>Enter Details</h2>
+<form action="result.jsp" method="post">
+    Principal: <input type="number" name="p" required><br><br>
+    Rate (%): <input type="number" name="r" required><br><br>
+    Time (years): <input type="number" name="t" required><br><br>
+    <input type="submit" value="Calculate">
+</form>
+
+</body>
+</html>
+
+result.jsp
+<html>
+<head>
+    <title>Result</title>
+</head>
+<body>
+
+<%
+    double p = Double.parseDouble(request.getParameter("p"));
+    double r = Double.parseDouble(request.getParameter("r"));
+    double t = Double.parseDouble(request.getParameter("t"));
+
+    double si = (p * r * t) / 100;
+%>
+
+<h2>
+    Simple Interest = <%= si %>
+</h2>
+
+</body>
+</html>

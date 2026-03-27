@@ -1,0 +1,60 @@
+file name-web.xml
+
+<web-app>
+
+    <servlet>
+        <servlet-name>InfoServlet</servlet-name>
+        <servlet-class>InfoServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>InfoServlet</servlet-name>
+        <url-pattern>/info</url-pattern>
+    </servlet-mapping>
+
+</web-app>
+
+
+
+
+filename-InfoServlet.java
+
+
+
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class InfoServlet extends HttpServlet {
+
+    public void doGet(HttpServletRequest request, HttpServletResponse response)
+        throws ServletException, IOException {
+
+        response.setContentType("text/html");
+
+        PrintWriter out = response.getWriter();
+
+        out.println("<html><body>");
+
+        out.println("<h2>Client Information</h2>");
+
+        out.println("IP Address: " + request.getRemoteAddr() + "<br>");
+        out.println("Browser: " + request.getHeader("User-Agent") + "<br>");
+
+        out.println("<h2>Server Information</h2>");
+
+        out.println("Server Name: " + request.getServerName() + "<br>");
+        out.println("Server Port: " + request.getServerPort() + "<br>");
+
+        out.println("</body></html>");
+    }
+}
+
+
+
+
+YourProject/
+ ├── WEB-INF/
+ │    ├── web.xml
+ │    └── classes/
+ │         └── InfoServlet.class

@@ -1,0 +1,24 @@
+5. Write a Java program to display A–Z alphabets every 2 seconds.
+// Thread class
+class AlphabetThread extends Thread {
+
+    public void run() {
+        for (char ch = 'A'; ch <= 'Z'; ch++) {
+            System.out.println(ch);
+
+            try {
+                Thread.sleep(2000); // 2 seconds delay
+            } catch (InterruptedException e) {}
+        }
+    }
+}
+
+// Main class
+public class AlphabetDemo {
+
+    public static void main(String[] args) {
+
+        AlphabetThread t = new AlphabetThread();
+        t.start();
+    }
+}

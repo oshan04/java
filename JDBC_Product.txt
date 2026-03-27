@@ -1,0 +1,58 @@
+CREATE DATABASE productdb;
+
+\c productdb;
+
+CREATE TABLE product (
+    pid INT PRIMARY KEY,
+    pname VARCHAR(50),
+    price DOUBLE PRECISION
+);
+INSERT INTO Product VALUES
+(1, 'Pen', 10.5),
+(2, 'Book', 50.0),
+(3, 'Bag', 500.0),
+(4, 'Pencil', 5.0),
+(5, 'Notebook', 80.0);
+
+
+
+File Name-ProductJDBC.java
+
+
+import java.sql.*;
+
+public class ProductJDBC {
+    public static void main(String[] args) {
+
+        try {
+            Class.forName("org.postgresql.Driver");
+
+            Connection con = DriverManager.getConnection(
+                "jdbc:postgresql://localhost:5432/productdb","postgres","12345"
+            );
+
+            Statement st = con.createStatement();
+
+            st.executeUpdate("INSERT INTO product VALUES (1,'Pen',10.5)");
+            st.executeUpdate("INSERT INTO product VALUES (2,'Book',50)");
+            st.executeUpdate("INSERT INTO product VALUES (3,'Bag',500)");
+            st.executeUpdate("INSERT INTO product VALUES (4,'Pencil',5)");
+            st.executeUpdate("INSERT INTO product VALUES (5,'Notebook',80)");
+
+            ResultSet rs = st.executeQuery("SELECT * FROM product");
+
+            while(rs.next()) {
+                System.out.println(
+                    rs.getInt(1)+" "+
+                    rs.getString(2)+" "+
+                    rs.getDouble(3)
+                );
+            }
+
+            con.close();
+
+        } catch(Exception e) {
+            System.out.println(e);
+        }
+    }
+}

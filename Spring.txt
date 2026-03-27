@@ -1,0 +1,66 @@
+filename-DateSpring.java
+
+
+import java.util.Date;
+
+public class DateSpring {
+
+    public void showDate() {
+        Date d = new Date();
+        System.out.println("Current Date: " + d);
+    }
+}
+
+
+filename-TestSpring.java
+
+
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class TestSpring {
+    public static void main(String[] args) {
+
+        ApplicationContext context =
+            new ClassPathXmlApplicationContext("applicationContext.xml");
+
+        DateSpring obj = (DateSpring) context.getBean("dateObj");
+        obj.showDate();
+    }
+}
+
+
+
+filename-applicationContext.xml
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="dateObj" class="DateSpring"/>
+
+</beans>
+
+
+Compile and run
+javac -cp ".:lib/*" *.java
+java -cp ".:lib/*" TestSpring
+
+
+
+
+
+Project/
+ ├── DateSpring.java
+ ├── TestSpring.java
+ ├── applicationContext.xml
+ ├── lib/
+ │    ├── spring-core.jar
+ │    ├── spring-beans.jar
+ │    ├── spring-context.jar
+ │    └── commons-logging.jar

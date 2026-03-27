@@ -1,0 +1,58 @@
+4. Write a JSP program to check Perfect number (Use Include directive).
+
+index.html
+<html>
+<head>
+    <title>Perfect Number Check</title>
+</head>
+<body>
+
+<h2>Enter a Number</h2>
+<form action="result.jsp" method="post">
+    Number: <input type="number" name="num" required>
+    <input type="submit" value="Check">
+</form>
+
+</body>
+</html>
+
+
+perfect.jsp
+<%
+    int num = Integer.parseInt(request.getParameter("num"));
+    int sum = 0;
+
+    for (int i = 1; i <= num / 2; i++) {
+        if (num % i == 0) {
+            sum += i;
+        }
+    }
+
+    boolean isPerfect = (sum == num);
+%>
+
+result.jsp
+<%@ include file="perfect.jsp" %>
+
+<html>
+<head>
+    <title>Result</title>
+</head>
+<body>
+
+<h2>
+<%
+    if (isPerfect) {
+%>
+        <%= num %> is a Perfect Number
+<%
+    } else {
+%>
+        <%= num %> is NOT a Perfect Number
+<%
+    }
+%>
+</h2>
+
+</body>
+</html>

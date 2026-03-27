@@ -1,0 +1,53 @@
+CREATE DATABASE empdb;
+
+USE empdb;
+
+CREATE TABLE Employee (
+    ENo INT PRIMARY KEY,
+    EName VARCHAR(50),
+    Salary DOUBLE
+);
+
+INSERT INTO Employee VALUES
+(1, 'Amit', 25000),
+(2, 'Neha', 30000),
+(3, 'Rahul', 28000);
+
+
+file name-DeleteEmployee.java
+
+
+import java.sql.*;
+
+public class DeleteEmployee {
+    public static void main(String[] args) {
+
+        try {
+            int eno = Integer.parseInt(args[0]);
+
+            Class.forName("org.postgresql.Driver");
+
+            Connection con = DriverManager.getConnection(
+                "jdbc:postgresql://localhost:5432/company","postgres","12345"
+            );
+
+            PreparedStatement ps = con.prepareStatement(
+                "delete from employee where eno=?"
+            );
+
+            ps.setInt(1, eno);
+
+            int i = ps.executeUpdate();
+
+            if(i > 0)
+                System.out.println("Deleted");
+            else
+                System.out.println("Not Found");
+
+            con.close();
+
+        } catch(Exception e) {
+            System.out.println(e);
+        }
+    }
+}

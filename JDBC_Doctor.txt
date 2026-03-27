@@ -1,0 +1,57 @@
+CREATE DATABASE assignment3;
+
+\c assignment3;
+
+CREATE TABLE doctor (
+    did INT PRIMARY KEY,
+    dname VARCHAR(50),
+    specialization VARCHAR(50),
+    fees DOUBLE PRECISION
+);
+
+INSERT INTO doctor VALUES
+(1,'Dr. Amit','Cardiology',500),
+(2,'Dr. Neha','Dentist',300);
+
+
+
+
+File name-DoctorMetadata.java
+
+
+
+import java.sql.*;
+
+public class DoctorMetadata {
+    public static void main(String[] args) {
+        try {
+
+            Class.forName("org.postgresql.Driver");
+
+            Connection con = DriverManager.getConnection(
+                "jdbc:postgresql://localhost:5432/assignment3","postgres","12345"
+            );
+
+            Statement stmt = con.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM doctor");
+
+            ResultSetMetaData rsmd = rs.getMetaData();
+
+            int count = rsmd.getColumnCount();
+            System.out.println("Number of Columns: " + count);
+
+            for(int i = 1; i <= count; i++) {
+                System.out.println(
+                    "Column Name: " + rsmd.getColumnName(i) +
+                    " | Type: " + rsmd.getColumnTypeName(i) +
+                    " | Size: " + rsmd.getColumnDisplaySize(i)
+                );
+            }
+
+            con.close();
+
+        } catch(Exception e) {
+            System.out.println(e);
+        }
+    }
+}

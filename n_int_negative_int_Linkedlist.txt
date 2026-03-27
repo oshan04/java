@@ -1,0 +1,40 @@
+4. Write a Java program to store N integers in LinkedList and display negative
+integers.
+Solution:
+import java.util.LinkedList;
+import java.util.Scanner;
+
+public class NegativeIntegersLinkedList {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        LinkedList<Integer> numbers = new LinkedList<>();
+
+        System.out.print("Enter the number of integers: ");
+        int n = sc.nextInt();
+
+        // Read N integers
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter integer " + (i + 1) + ": ");
+            int num = sc.nextInt();
+            numbers.add(num);
+        }
+
+        // Display negative integers
+        System.out.println("\nNegative integers in the list:");
+        boolean hasNegative = false;
+        for (int num : numbers) {
+            if (num < 0) {
+                System.out.println(num);
+                hasNegative = true;
+            }
+        }
+
+        if (!hasNegative) {
+            System.out.println("No negative integers found.");
+        }
+
+        sc.close();
+    }
+}

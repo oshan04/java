@@ -1,0 +1,65 @@
+1. Write a Java program implementing three threads where:
+○ first thread generates random number
+○ second prints square if even
+○ third prints cube if odd.
+import java.util.Random;
+
+// Thread 2: Print square if number is even
+class SquareThread extends Thread {
+    int number;
+
+    SquareThread(int number) {
+        this.number = number;
+    }
+
+    public void run() {
+        System.out.println("Square of " + number + " is: " + (number * number));
+    }
+}
+
+// Thread 3: Print cube if number is odd
+class CubeThread extends Thread {
+    int number;
+
+    CubeThread(int number) {
+        this.number = number;
+    }
+
+    public void run() {
+        System.out.println("Cube of " + number + " is: " + (number * number * number));
+    }
+}
+
+// Thread 1: Generate random number
+class NumberThread extends Thread {
+
+    public void run() {
+        Random rand = new Random();
+
+        for (int i = 0; i < 5; i++) {
+            int num = rand.nextInt(100); // random number (0–99)
+            System.out.println("\nGenerated Number: " + num);
+
+            if (num % 2 == 0) {
+                new SquareThread(num).start();
+            } else {
+                new CubeThread(num).start();
+            }
+
+            try {
+                Thread.sleep(1000); // pause for 1 second
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+// Main class
+public class ThreeThreadsDemo {
+
+    public static void main(String[] args) {
+        NumberThread t1 = new NumberThread();
+        t1.start();
+    }
+}

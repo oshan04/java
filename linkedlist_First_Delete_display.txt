@@ -1,0 +1,47 @@
+7. Write a Java program using LinkedList to add first element, delete last
+element and display size.
+import java.util.LinkedList;
+import java.util.Scanner;
+
+public class LinkedListExample {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        LinkedList<String> list = new LinkedList<>();
+
+        // Input elements
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+        sc.nextLine(); // consume newline
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter element " + (i + 1) + ": ");
+            String element = sc.nextLine();
+            list.add(element);
+        }
+
+        // Add first element
+        System.out.print("\nEnter element to add at first: ");
+        String firstElement = sc.nextLine();
+        list.addFirst(firstElement);
+
+        // Delete last element
+        if (!list.isEmpty()) {
+            list.removeLast();
+            System.out.println("Last element removed.");
+        }
+
+        // Display list
+        System.out.println("\nLinkedList elements:");
+        for (String item : list) {
+            System.out.println(item);
+        }
+
+        // Display size
+        System.out.println("\nSize of LinkedList: " + list.size());
+
+        sc.close();
+    }
+}

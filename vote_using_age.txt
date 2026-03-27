@@ -1,0 +1,44 @@
+1. Write a JSP program to check voter eligibility.
+vote.html
+<html>
+<head>
+    <title>Voting Eligibility</title>
+</head>
+<body>
+
+<h2>Enter Your Age</h2>
+<form action="result.jsp" method="post">
+    Age: <input type="number" name="age" required>
+    <input type="submit" value="Check">
+</form>
+
+</body>
+</html>
+
+result.jsp
+<html>
+<head>
+    <title>Result</title>
+</head>
+<body>
+
+<%
+    int age = Integer.parseInt(request.getParameter("age"));
+%>
+
+<h2>
+<%
+    if (age >= 18) {
+%>
+        You are eligible to vote.
+<%
+    } else {
+%>
+        You are NOT eligible to vote.
+<%
+    }
+%>
+</h2>
+
+</body>
+</html>

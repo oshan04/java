@@ -1,0 +1,31 @@
+CREATE DATABASE studentdb;
+
+
+
+filename-CheckConnection.java
+
+
+
+
+import java.sql.*;
+
+public class CheckConnection {
+    public static void main(String[] args) {
+
+        try {
+            Class.forName("org.postgresql.Driver");
+
+            Connection con = DriverManager.getConnection(
+                "jdbc:postgresql://localhost:5432/studentdb","postgres","12345"
+            );
+
+            if(con != null)
+                System.out.println("Connection Successful");
+
+            con.close();
+
+        } catch(Exception e) {
+            System.out.println(e);
+        }
+    }
+}

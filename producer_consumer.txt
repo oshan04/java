@@ -1,0 +1,80 @@
+4. Write a program to solve Producer Consumer problem using thread
+synchronization.
+
+class SharedBuffer {
+    private int data;
+    private boolean hasValue = false;
+
+    // Producer method
+    public synchronized void produce(int value) {
+        while (hasValue) {
+            try {
+                wait();
+            } catch (InterruptedException e) {}
+        }
+
+        data = value;
+        System.out.println("Produced: " + data);
+        hasValue = true;
+
+        notify();
+    }
+
+    // Consumer method
+    public synchronized void consume() {
+        while (!hasValue) {
+            try {
+                wait();
+            } catch (InterruptedException e) {}
+        }
+
+        System.out.println("Consumed: " + data);
+        hasValue = false;
+
+        notify();
+    }
+}
+
+// Producer Thread
+class Producer extends Thread {
+    SharedBuffer buffer;
+
+    Producer(SharedBuffer buffer) {
+        this.buffer = buffer;
+    }
+
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            buffer.produce(i);
+        }
+    }
+}
+
+// Consumer Thread
+class Consumer extends Thread {
+    SharedBuffer buffer;
+
+    Consumer(SharedBuffer buffer) {
+        this.buffer = buffer;
+    }
+
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            buffer.consume();
+        }
+    }
+}
+
+// Main class
+public class ProducerConsumerDemo {
+    public static void main(String[] args) {
+
+        SharedBuffer buffer = new SharedBuffer();
+
+        Producer p = new Producer(buffer);
+        Consumer c = new Consumer(buffer);
+
+        p.start();
+        c.start();
+    }
+}

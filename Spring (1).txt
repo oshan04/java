@@ -1,0 +1,31 @@
+Spring:
+package com.example.dateapp;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class DateAppApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(DateAppApplication.class, args);
+    }
+}
+
+Create a controller to display current Date
+package com.example.dateapp.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.time.LocalDate;
+
+@RestController
+public class DateController {
+
+    @GetMapping("/current-date")
+    public String getCurrentDate() {
+        LocalDate currentDate = LocalDate.now(); // Get current date
+        return "Today's date is: " + currentDate;
+    }
+}

@@ -1,0 +1,43 @@
+4. Write a Java program to count even and odd numbers (1–100) using two
+threads.
+// Thread to count even numbers
+class EvenThread extends Thread {
+    public void run() {
+        int count = 0;
+
+        for (int i = 1; i <= 100; i++) {
+            if (i % 2 == 0) {
+                count++;
+            }
+        }
+
+        System.out.println("Total Even Numbers: " + count);
+    }
+}
+
+// Thread to count odd numbers
+class OddThread extends Thread {
+    public void run() {
+        int count = 0;
+
+        for (int i = 1; i <= 100; i++) {
+            if (i % 2 != 0) {
+                count++;
+            }
+        }
+
+        System.out.println("Total Odd Numbers: " + count);
+    }
+}
+
+// Main class
+public class EvenOddCount {
+    public static void main(String[] args) {
+
+        EvenThread t1 = new EvenThread();
+        OddThread t2 = new OddThread();
+
+        t1.start();
+        t2.start();
+    }
+}

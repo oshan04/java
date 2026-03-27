@@ -1,0 +1,44 @@
+3. Write a Java program using thread to display vowels from string every 3
+seconds.
+import java.util.Scanner;
+
+// Thread class
+class VowelThread extends Thread {
+    String str;
+
+    VowelThread(String str) {
+        this.str = str;
+    }
+
+    public void run() {
+        System.out.println("Vowels in the string:");
+
+        for (int i = 0; i < str.length(); i++) {
+            char ch = Character.toLowerCase(str.charAt(i));
+
+            if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
+                System.out.println(ch);
+
+                try {
+                    Thread.sleep(3000); // 3 seconds delay
+                } catch (InterruptedException e) {}
+            }
+        }
+    }
+}
+
+// Main class
+public class VowelDisplayDemo {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String input = sc.nextLine();
+
+        VowelThread t = new VowelThread(input);
+        t.start();
+
+        sc.close();
+    }
+}

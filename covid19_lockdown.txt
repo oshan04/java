@@ -1,0 +1,55 @@
+2. Write a Java program to define a thread printing text n times (COVID19 and
+LOCKDOWN2020).
+import java.util.Scanner;
+
+// Thread 1: Print COVID19
+class CovidThread extends Thread {
+    int n;
+
+    CovidThread(int n) {
+        this.n = n;
+    }
+
+    public void run() {
+        for (int i = 1; i <= n; i++) {
+            System.out.println("COVID19");
+        }
+    }
+}
+
+// Thread 2: Print LOCKDOWN2020
+class LockdownThread extends Thread {
+    int n;
+
+    LockdownThread(int n) {
+        this.n = n;
+    }
+
+    public void run() {
+        for (int i = 1; i <= n; i++) {
+            System.out.println("LOCKDOWN2020");
+        }
+    }
+}
+
+// Main class
+public class CovidLockdownDemo {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of times to print: ");
+        int n = sc.nextInt();
+
+        // Create threads
+        CovidThread t1 = new CovidThread(n);
+        LockdownThread t2 = new LockdownThread(n);
+
+        // Start threads
+        t1.start();
+        t2.start();
+
+        sc.close();
+    }
+}

@@ -1,0 +1,42 @@
+5. Write a Java program demonstrating ListIterator traversal of ArrayList
+forward and backward.
+import java.util.ArrayList;
+import java.util.ListIterator;
+import java.util.Scanner;
+
+public class ListIteratorExample {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        ArrayList<String> list = new ArrayList<>();
+
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+        sc.nextLine(); // consume newline
+
+        // Input elements
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter element " + (i + 1) + ": ");
+            String item = sc.nextLine();
+            list.add(item);
+        }
+
+        // Create ListIterator
+        ListIterator<String> iterator = list.listIterator();
+
+        // Forward Traversal
+        System.out.println("\nForward Traversal:");
+        while (iterator.hasNext()) {
+            System.out.println(iterator.next());
+        }
+
+        // Backward Traversal
+        System.out.println("\nBackward Traversal:");
+        while (iterator.hasPrevious()) {
+            System.out.println(iterator.previous());
+        }
+
+        sc.close();
+    }
+}

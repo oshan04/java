@@ -1,0 +1,54 @@
+<web-app>
+
+    <servlet>
+        <servlet-name>ClientInfoServlet</servlet-name>
+        <servlet-class>ClientInfoServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ClientInfoServlet</servlet-name>
+        <url-pattern>/client</url-pattern>
+    </servlet-mapping>
+
+</web-app>
+
+
+filename-ClientInfoServlet.java
+
+
+
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class ClientInfoServlet extends HttpServlet {
+
+    public void doGet(HttpServletRequest request, HttpServletResponse response)
+        throws ServletException, IOException {
+
+        response.setContentType("text/html");
+
+        PrintWriter out = response.getWriter();
+
+        String ip = request.getRemoteAddr();
+        String browser = request.getHeader("User-Agent");
+
+        out.println("<html><body>");
+
+        out.println("<h2>Client Information</h2>");
+        out.println("IP Address: " + ip + "<br>");
+        out.println("Browser: " + browser + "<br>");
+
+        out.println("</body></html>");
+    }
+}
+
+
+
+
+YourProject/
+ ├── ClientInfoServlet.java
+ ├── WEB-INF/
+ │    ├── web.xml
+ │    └── classes/
+ │         └── ClientInfoServlet.class

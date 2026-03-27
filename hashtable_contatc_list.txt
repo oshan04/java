@@ -1,0 +1,42 @@
+6. Create hash table maintaining mobile number and student name contact list.
+Solution:
+import java.util.Hashtable;
+import java.util.Scanner;
+import java.util.Enumeration;
+
+public class StudentContactList {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Create a Hashtable
+        Hashtable<String, String> contacts = new Hashtable<>();
+
+        System.out.print("Enter the number of students: ");
+        int n = sc.nextInt();
+        sc.nextLine(); // consume newline
+
+        // Input student names and mobile numbers
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter student name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Enter mobile number: ");
+            String mobile = sc.nextLine();
+
+            contacts.put(name, mobile);
+        }
+
+        // Display the contact list
+        System.out.println("\nStudent Contact List (Name -> Mobile Number):");
+        Enumeration<String> names = contacts.keys(); // get all keys
+
+        while (names.hasMoreElements()) {
+            String name = names.nextElement();
+            String mobile = contacts.get(name);
+            System.out.println(name + " -> " + mobile);
+        }
+
+        sc.close();
+    }
+}

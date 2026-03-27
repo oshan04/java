@@ -1,0 +1,39 @@
+3. Write a JSP program to calculate factorial of a number.
+factorial.html
+<html>
+<head>
+    <title>Factorial Program</title>
+</head>
+<body>
+
+<h2>Enter a Number</h2>
+<form action="result.jsp" method="post">
+    Number: <input type="number" name="num" required>
+    <input type="submit" value="Calculate">
+</form>
+
+</body>
+</html>
+
+result.jsp
+<html>
+<head>
+    <title>Factorial Result</title>
+</head>
+<body>
+
+<%
+    int num = Integer.parseInt(request.getParameter("num"));
+    long fact = 1;
+
+    for (int i = 1; i <= num; i++) {
+        fact = fact * i;
+    }
+%>
+
+<h2>
+    Factorial of <%= num %> is: <%= fact %>
+</h2>
+
+</body>
+</html>

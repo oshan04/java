@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<web-app>
+
+    <servlet>
+        <servlet-name>DateTimeServlet</servlet-name>
+        <servlet-class>DateTimeServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>DateTimeServlet</servlet-name>
+        <url-pattern>/datetime</url-pattern>
+    </servlet-mapping>
+
+</web-app>
+
+
+
+filename-DateTimeServlet.java
+
+
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+import java.util.Date;
+
+public class DateTimeServlet extends HttpServlet {
+
+    public void doGet(HttpServletRequest request, HttpServletResponse response)
+        throws ServletException, IOException {
+
+        response.setContentType("text/html");
+
+        PrintWriter out = response.getWriter();
+
+        Date d = new Date();
+
+        out.println("<html><body>");
+        out.println("<h2>Current Date and Time:</h2>");
+        out.println(d.toString());
+        out.println("</body></html>");
+    }
+}
+
+
+
+YourProject/
+ ├── DateTimeServlet.java
+ ├── WEB-INF/
+ │    ├── web.xml
+ │    └── classes/
+ │         └── DateTimeServlet.class

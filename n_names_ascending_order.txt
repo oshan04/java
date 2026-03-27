@@ -1,0 +1,37 @@
+1. Write a Java program to read N names using HashSet and display in
+ascending order.
+Solution:
+import java.util.HashSet;
+import java.util.Scanner;
+import java.util.Set;
+import java.util.TreeSet;
+
+public class NamesHashSet {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the number of names: ");
+        int n = sc.nextInt();
+        sc.nextLine(); // consume the leftover newline
+
+        Set<String> names = new HashSet<>();
+
+        // Read N names
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter name " + (i + 1) + ": ");
+            String name = sc.nextLine();
+            names.add(name); // HashSet automatically avoids duplicates
+        }
+
+        // Convert HashSet to TreeSet for ascending order
+        Set<String> sortedNames = new TreeSet<>(names);
+
+        System.out.println("\nNames in ascending order:");
+        for (String name : sortedNames) {
+            System.out.println(name);
+        }
+
+        sc.close();
+    }
+}

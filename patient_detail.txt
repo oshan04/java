@@ -1,0 +1,59 @@
+2. Write a JSP program to display PATIENT details in tabular form on browser.
+
+<%@ page import="java.util.*" %>
+
+<html>
+<head>
+    <title>Patient Details</title>
+</head>
+<body>
+
+<h2>Patient Details</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Patient ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Disease</th>
+    </tr>
+
+<%
+    // Creating sample patient data
+    class Patient {
+        int id;
+        String name;
+        int age;
+        String disease;
+
+        Patient(int id, String name, int age, String disease) {
+            this.id = id;
+            this.name = name;
+            this.age = age;
+            this.disease = disease;
+        }
+    }
+
+    ArrayList<Patient> list = new ArrayList<>();
+
+    list.add(new Patient(101, "Rahul", 25, "Fever"));
+    list.add(new Patient(102, "Priya", 30, "Diabetes"));
+    list.add(new Patient(103, "Anjali", 22, "Cold"));
+
+    // Display data in table
+    for (Patient p : list) {
+%>
+    <tr>
+        <td><%= p.id %></td>
+        <td><%= p.name %></td>
+        <td><%= p.age %></td>
+        <td><%= p.disease %></td>
+    </tr>
+<%
+    }
+%>
+
+</table>
+
+</body>
+</html>

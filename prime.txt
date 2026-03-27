@@ -1,0 +1,53 @@
+2. Write a JSP program to check prime number and display result in red color.
+
+prime.html
+<html>
+<head>
+    <title>Prime Number Check</title>
+</head>
+<body>
+
+<h2>Enter a Number</h2>
+<form action="result.jsp" method="post">
+    Number: <input type="number" name="num" required>
+    <input type="submit" value="Check">
+</form>
+
+</body>
+</html>
+
+result.jsp
+<%@ page import="java.io.*" %>
+
+<html>
+<head>
+    <title>Result</title>
+</head>
+<body>
+
+<%
+    int num = Integer.parseInt(request.getParameter("num"));
+    boolean isPrime = true;
+
+    if (num <= 1) {
+        isPrime = false;
+    } else {
+        for (int i = 2; i <= num / 2; i++) {
+            if (num % i == 0) {
+                isPrime = false;
+                break;
+            }
+        }
+    }
+%>
+
+<h2 style="color:red;">
+    <% if (isPrime) { %>
+        <%= num %> is a Prime Number
+    <% } else { %>
+        <%= num %> is NOT a Prime Number
+    <% } %>
+</h2>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+3. Write a program creating 3 threads printing:
+○ Hello (10 times)
+○ GoodMorning (20 times)
+○ HaveANiceDay (30 times)
+
+// Thread 1: Print "Hello" 10 times
+class HelloThread extends Thread {
+    public void run() {
+        for (int i = 1; i <= 10; i++) {
+            System.out.println("Hello");
+        }
+    }
+}
+
+// Thread 2: Print "GoodMorning" 20 times
+class GoodMorningThread extends Thread {
+    public void run() {
+        for (int i = 1; i <= 20; i++) {
+            System.out.println("GoodMorning");
+        }
+    }
+}
+
+// Thread 3: Print "HaveANiceDay" 30 times
+class NiceDayThread extends Thread {
+    public void run() {
+        for (int i = 1; i <= 30; i++) {
+            System.out.println("HaveANiceDay");
+        }
+    }
+}
+
+// Main class
+public class ThreeThreadsMessages {
+
+    public static void main(String[] args) {
+
+        // Create thread objects
+        HelloThread t1 = new HelloThread();
+        GoodMorningThread t2 = new GoodMorningThread();
+        NiceDayThread t3 = new NiceDayThread();
+
+        // Start threads
+        t1.start();
+        t2.start();
+        t3.start();
+    }
+}

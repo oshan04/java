@@ -1,0 +1,79 @@
+1. Write a Java program to store city names and STD codes using collections
+and perform add, remove, search.
+Solution:
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+
+public class CitySTDManager {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Create a HashMap to store city names and STD codes
+        Map<String, String> citySTD = new HashMap<>();
+
+        int choice;
+
+        do {
+            System.out.println("\n--- City STD Code Manager ---");
+            System.out.println("1. Add City and STD Code");
+            System.out.println("2. Remove City");
+            System.out.println("3. Search STD Code by City");
+            System.out.println("4. Display All Cities");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter city name: ");
+                    String city = sc.nextLine();
+                    System.out.print("Enter STD code: ");
+                    String std = sc.nextLine();
+                    citySTD.put(city, std);
+                    System.out.println("City added successfully.");
+                    break;
+
+                case 2:
+                    System.out.print("Enter city name to remove: ");
+                    String removeCity = sc.nextLine();
+                    if (citySTD.containsKey(removeCity)) {
+                        citySTD.remove(removeCity);
+                        System.out.println("City removed successfully.");
+                    } else {
+                        System.out.println("City not found.");
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("Enter city name to search STD code: ");
+                    String searchCity = sc.nextLine();
+                    if (citySTD.containsKey(searchCity)) {
+                        System.out.println("STD code of " + searchCity + " is " + citySTD.get(searchCity));
+                    } else {
+                        System.out.println("City not found.");
+                    }
+                    break;
+
+                case 4:
+                    System.out.println("\nAll Cities and STD Codes:");
+                    for (Map.Entry<String, String> entry : citySTD.entrySet()) {
+                        System.out.println(entry.getKey() + " -> " + entry.getValue());
+                    }
+                    break;
+
+                case 5:
+                    System.out.println("Exiting program...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice! Try again.");
+            }
+
+        } while (choice != 5);
+
+        sc.close();
+    }
+}

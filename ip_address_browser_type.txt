@@ -1,0 +1,74 @@
+1. Design a Servlet that provides information about HTTP request such as IP
+address and browser type and server information.
+Solution:-->
+1.How to write servlet program with .xml file 
+Location  
+Tomcat/ 
+ └── webapps/ 
+      └── myapp/ 
+           ├── WEB-INF/ 
+           │    ├── web.xml 
+           │    └── classes/ 
+                      └── info.class(info.java file)
+/var/lib/tomcat/webapps/myapp/WEB-INF/ 
+
+web.xml
+<web-app>
+    <servlet>
+        <servlet-name>RequestInfoServlet</servlet-name>
+        <servlet-class>RequestInfoServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>RequestInfoServlet</servlet-name>
+        <url-pattern>/info</url-pattern>
+    </servlet-mapping>
+</web-app>
+
+
+/var/lib/tomcat/webapps/myapp/WEB-INF/classes/  
+.java file (Servlet)
+vim RequestInfoServlet.java
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class RequestInfoServlet extends HttpServlet {
+
+    public void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+
+        // Get client IP address
+        String ipAddress = request.getRemoteAddr();
+
+        // Get browser (User-Agent)
+        String browser = request.getHeader("User-Agent");
+
+        // Get server information
+        String serverName = request.getServerName();
+        int serverPort = request.getServerPort();
+
+        out.println("<html><body>");
+        out.println("<h2>HTTP Request and Server Information</h2>");
+
+        out.println("<p><b>Client IP Address:</b> " + ipAddress + "</p>");
+        out.println("<p><b>Browser Type:</b> " + browser + "</p>");
+        out.println("<p><b>Server Name:</b> " + serverName + "</p>");
+        out.println("<p><b>Server Port:</b> " + serverPort + "</p>");
+
+        out.println("</body></html>");
+    }
+}
+
+run :1.Compile it(java file) and run restart tomcat Server 
+  
+2.Javac info.java 
+3.sudo systemctl restart tomcat 
+ 
+ 
+Go ON browser                    
+How to run on browser 
+http://localhost:8080/myapp/RequestInfoServlet

@@ -1,0 +1,51 @@
+4. Write a program to load RollNo and Name from text file using hash table.
+create students.txt
+101 Priya
+102 Rahul
+103 Anjali
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.Hashtable;
+import java.util.Enumeration;
+
+public class StudentFileHashtable {
+
+    public static void main(String[] args) {
+
+        // Create Hashtable (RollNo -> Name)
+        Hashtable<Integer, String> students = new Hashtable<>();
+
+        try {
+            BufferedReader br = new BufferedReader(new FileReader("students.txt"));
+            String line;
+
+            // Read file line by line
+            while ((line = br.readLine()) != null) {
+
+                String[] data = line.split(" "); // split roll no and name
+
+                int rollNo = Integer.parseInt(data[0]);
+                String name = data[1];
+
+                students.put(rollNo, name);
+            }
+
+            br.close();
+
+        } catch (IOException e) {
+            System.out.println("Error reading file: " + e);
+        }
+
+        // Display data using Enumeration
+        System.out.println("Student List (RollNo -> Name):");
+
+        Enumeration<Integer> rollNos = students.keys();
+
+        while (rollNos.hasMoreElements()) {
+            int rollNo = rollNos.nextElement();
+            System.out.println(rollNo + " -> " + students.get(rollNo));
+        }
+    }
+}
